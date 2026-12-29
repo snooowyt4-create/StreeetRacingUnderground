@@ -41,9 +41,10 @@ jobs:
           npx cap add android
           npx cap sync android
 
-      - name: Compilar APK
-        shell: cmd
-        run: android\gradlew.bat assembleDebug
+      -       - name: Compilar APK
+        shell: pwsh
+        working-directory: android
+        run: .\gradlew.bat assembleDebug
 
       - name: Compilar EXE
         run: npm run build:win
