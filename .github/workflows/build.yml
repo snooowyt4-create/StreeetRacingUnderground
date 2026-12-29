@@ -1,3 +1,4 @@
+
 name: Build Street Racing Underground
 
 on:
@@ -41,7 +42,7 @@ jobs:
           npx cap add android
           npx cap sync android
 
-      -       - name: Compilar APK
+      - name: Compilar APK
         shell: pwsh
         working-directory: android
         run: .\gradlew.bat assembleDebug
