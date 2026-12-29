@@ -67,3 +67,4 @@ jobs:
             release/*.exe
             release/*.apk
           if-no-files-found: error
+          
