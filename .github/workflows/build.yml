@@ -48,7 +48,7 @@ jobs:
         run: .\gradlew.bat assembleDebug
 
       - name: Compilar EXE
-        run: npm run build:win
+        run: npx electron-builder --win nsis --publish never
 
       - name: Juntar arquivos
         shell: pwsh
@@ -66,3 +66,4 @@ jobs:
             StreetRacingUnderground-COMPLETO.zip
             release/*.exe
             release/*.apk
+          if-no-files-found: error
