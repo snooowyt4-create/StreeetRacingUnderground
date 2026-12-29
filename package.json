@@ -1,0 +1,40 @@
+{
+  "name": "street-racing-underground",
+  "productName": "Street Racing Underground",
+  "version": "1.0.0",
+  "description": "Asfalto Neon - Street Racing Underground 3D",
+  "main": "main.js",
+  "private": true,
+  "scripts": {
+    "prepare:web": "node scripts/prepare-web.cjs",
+    "start": "electron .",
+    "build:win": "electron-builder --win nsis",
+    "build:win:portable": "electron-builder --win portable",
+    "build:android": "npm run prepare:web && cap sync android"
+  },
+  "dependencies": {
+    "@capacitor/android": "^7.4.3",
+    "@capacitor/core": "^7.4.3"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^7.4.3",
+    "electron": "^35.7.5",
+    "electron-builder": "^26.0.12"
+  },
+  "build": {
+    "appId": "com.streetracingunderground.game",
+    "productName": "Street Racing Underground",
+    "directories": { "output": "dist" },
+    "files": ["index.html", "main.js", "package.json"],
+    "asar": true,
+    "win": {
+      "target": [{ "target": "nsis", "arch": ["x64"] }]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true
+    }
+  }
+}

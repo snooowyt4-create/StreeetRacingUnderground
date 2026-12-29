@@ -1,0 +1,9 @@
+{
+  "appId": "com.streetracingunderground.game",
+  "appName": "Street Racing Underground",
+  "webDir": "www",
+  "bundledWebRuntime": false,
+  "android": {
+    "backgroundColor": "#171033"
+  }
+}

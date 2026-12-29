@@ -1,0 +1,45 @@
+STREET RACING UNDERGROUND 3D — KIT DE COMPILACAO
+
+O QUE ESTE PACOTE CONTEM
+- index.html: jogo web original recebido.
+- main.js: inicializador Electron configurado.
+- package.json: dependencias e empacotamento Windows.
+- capacitor.config.json: configuracao Android.
+- scripts/prepare-web.cjs: prepara os arquivos web para Capacitor.
+- .github/workflows/build.yml: compilacao automatizada de EXE, APK e ZIP combinado.
+
+IMPORTANTE
+Este pacote e um KIT DE COMPILACAO. Ele NAO contem ainda um EXE ou APK compilado.
+A compilacao requer baixar dependencias e usar os SDKs correspondentes.
+
+COMPILAR WINDOWS (em Windows 10/11 com Node.js 22)
+1. Abra um terminal nesta pasta.
+2. Execute: npm install
+3. Execute: npm run build:win
+4. O instalador sera criado em dist/.
+
+COMPILAR ANDROID (com Android Studio/SDK, Java 21 e Node.js 22)
+1. Execute: npm install
+2. Execute: npm run prepare:web
+3. Execute: npx cap add android (somente na primeira vez)
+4. Execute: npx cap sync android
+5. Abra a pasta android no Android Studio ou execute:
+   cd android
+   gradlew.bat assembleDebug (Windows)
+   ./gradlew assembleDebug (Linux/macOS)
+6. O APK debug fica em android/app/build/outputs/apk/debug/app-debug.apk.
+
+GERAR EXE + APK + ZIP AUTOMATICAMENTE
+1. Crie um repositorio GitHub e envie o conteudo desta pasta para a branch main.
+2. Abra a aba Actions do repositorio.
+3. Execute o workflow "Build Windows EXE, Android APK and combined ZIP".
+4. Quando os tres jobs terminarem, baixe o artefato StreetRacingUnderground-COMPLETO.
+   Ele contem o instalador Windows, o APK Android e os arquivos principais.
+
+LIMITACOES E TESTES
+- O APK gerado pelo workflow e debug, adequado para instalacao e teste; nao e uma versao assinada para publicacao na Play Store.
+- O EXE e um instalador NSIS x64.
+- A compilacao nao foi executada neste ambiente: nao ha acesso de rede ao npm registry,
+  Android SDK, Gradle ou empacotador Electron instalados.
+- O jogo original foi preservado; este kit nao garante compatibilidade total com Android
+  ate que seja compilado e testado em um dispositivo real.
