@@ -124,7 +124,15 @@ function makeCar(id,c){const[L,Wd,ny,hy,dy,rh,cf,rf,rr,cr,ht,tt,sp]=SH[id];const
  const carbon=M(0x111114,{metalness:.7,roughness:.35});
  const k=[hy-.2,dy-.25];
  // Carroceria principal em malha loft arredondada: substitui a caixa extrudada por volumes contínuos.
- const shell=(sections,material,parent,segments=24)=>{const verts=[],idx=[];for(let j=0;j<sections.length;j++){const q=sections[j];for(let a=0;a<segments;a++){const t=a/segments*Math.PI*2;verts.push(Math.cos(t)*q.w, q.y+Math.sin(t)*q.h, q.z)}}for(let j=0;j<sections.length-1;j++)for(let a=0;a<segments;a++){const n=(a+1)%segments,A=j*segments+a,B=j*segments+n,C=(j+1)*segments+n,D=(j+1)*segments+a;idx.push(A,B,D,B,C,D)}const geo=new T.BufferGeometry();geo.setAttribute("position",new T.Float32BufferAttribute(verts,3));geo.setIndex(idx);geo.computeVertexNormals();const mesh=new T.Mesh(geo,material);mesh.castShadow=true;mesh.receiveShadow=true;parent.add(mesh);return mesh};
+ const shell=(sections,material,parent,segments=24)=>{const verts=[],idx=[];for(let j=0;j<sections.length;j++){const q=sections[j];for(let a=0;a<segments;a++){const t=a/segments*Math.PI*2;const power = 0.28;
+
+const cs = Math.cos(t);
+const sn = Math.sin(t);
+
+const x = Math.sign(cs) * Math.pow(Math.abs(cs), power) * q.w;
+const y = q.y + Math.sign(sn) * Math.pow(Math.abs(sn), power) * q.h;
+
+verts.push(x, y, q.z);}}for(let j=0;j<sections.length-1;j++)for(let a=0;a<segments;a++){const n=(a+1)%segments,A=j*segments+a,B=j*segments+n,C=(j+1)*segments+n,D=(j+1)*segments+a;idx.push(A,B,D,B,C,D)}const geo=new T.BufferGeometry();geo.setAttribute("position",new T.Float32BufferAttribute(verts,3));geo.setIndex(idx);geo.computeVertexNormals();const mesh=new T.Mesh(geo,material);mesh.castShadow=true;mesh.receiveShadow=true;parent.add(mesh);return mesh};
  // Perfis de carroceria individuais: cada família tem capô, cabine, ombros e traseira próprios.
  const profiles={
   r34:[[-2.28,.82,.34,.29],[-2.12,.98,.57,.34],[-1.7,1.08,.68,.36],[-1.15,1.1,.72,.36],[-.45,1.08,.73,.36],[.55,1.08,.73,.36],[1.25,1.09,.71,.35],[1.78,1.04,.65,.33],[2.12,.98,.56,.3],[2.28,.84,.34,.27]],
